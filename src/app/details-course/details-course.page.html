@@ -1,0 +1,31 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+    <ion-title>Details</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-icon
+        (click)="deleteHandler()"
+        slot="icon-only"
+        name="trash-outline"
+      ></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="ion-margin">
+    <strong>Details of this course : </strong>
+
+    <img [src]="selectedCourse.logo" />
+
+    <h4>{{ selectedCourse.title }} by {{ selectedCourse.author }}</h4>
+    <strong>Content of this course : </strong>
+    <ion-list>
+      @for (keyword of selectedCourse.keywords; track $index) {
+      <ion-item> {{ keyword }} </ion-item>
+      }
+    </ion-list>
+  </div>
+</ion-content>
