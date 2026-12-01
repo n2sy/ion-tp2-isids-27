@@ -1,24 +1,28 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-title> Our Catalog </ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/add">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-    <div class="ion-margin">
-        <strong>We propose these new courses : </strong>
-      
-        <ion-list>
-          @for (course of tabCourses; track $index) {
-          <!-- <ion-item   [routerLink]="['/details', course.id]"> -->
-          <ion-item (click)="goToDetails(course.id)">
-            <ion-avatar>
-              <img [src]="course.logo" />
-            </ion-avatar>
-            <ion-label class="ion-margin-start"> {{ course.title }} </ion-label>
-          </ion-item>
-          }
-        </ion-list>
-        
-    </div>
+  <div class="ion-margin">
+    <strong>We propose these new courses : </strong>
+
+    <ion-list>
+      @for (course of tabCourses; track $index) {
+      <!-- <ion-item   [routerLink]="['/details', course.id]"> -->
+      <ion-item (click)="goToDetails(course.id)">
+        <ion-avatar>
+          <img [src]="course.logo" />
+        </ion-avatar>
+        <ion-label class="ion-margin-start"> {{ course.title }} </ion-label>
+      </ion-item>
+      }
+    </ion-list>
+  </div>
 </ion-content>

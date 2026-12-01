@@ -15,11 +15,11 @@ export class Photos {
       allowMultipleSelection: true,
       limit: 5,
     });
-    console.log(photos);
+
     let tabWebPaths = photos.results.map((element) => {
       return element.webPath;
     });
 
-    console.log(tabWebPaths);
+    return tabWebPaths;
   }
 }

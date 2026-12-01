@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule, JsonPipe } from '@angular/common';
 import {
   FormControl,
@@ -21,6 +21,11 @@ import {
   IonCardHeader,
   IonCardTitle,
   IonCardContent,
+  IonIcon,
+  IonGrid,
+  IonRow,
+  IonCol,
+  IonItem,
 } from '@ionic/angular';
 import { ToastController } from '@ionic/angular';
 import { camera, image } from 'ionicons/icons';
@@ -50,6 +55,11 @@ import { Photos } from '../services/photos';
     IonCardHeader,
     IonCardTitle,
     IonCardContent,
+    IonIcon,
+    IonGrid,
+    IonRow,
+    IonCol,
+    IonItem,
   ],
 })
 export class AddCoursePage implements OnInit {
@@ -63,7 +73,8 @@ export class AddCoursePage implements OnInit {
   });
   inputKeyword: string = '';
   tabKeywords: string[] = [];
-  tabPhotos: string[] = [];
+  //tabPhotos: string[] = [];
+  tabPhotos = signal<any>([]);
   private photoSer = inject(Photos);
   private toastCtrl = inject(ToastController);
   private actionSheetCtrl = inject(ActionSheetController);
@@ -88,14 +99,21 @@ export class AddCoursePage implements OnInit {
           icon: 'camera',
           handler: async () => {
             let result = await this.photoSer.prendrePhoto();
-            this.tabPhotos.push(result);
+            this.tabPhotos.update((previousValue) => {
+              return [...previousValue, result];
+            });
           },
         },
         {
           text: 'Choisir depuis la galerie',
           icon: 'image',
-          handler: () => {
-            this.photoSer.selectionnerPhotos();
+          handler: async () => {
+            let newTabPhotos = await this.photoSer.selectionnerPhotos();
+            // this.tabPhotos = [...newTabPhotos];
+            this.tabPhotos.update((previousValue) => {
+              return [...previousValue, ...newTabPhotos];
+            });
+            console.log(this.tabPhotos());
           },
         },
       ],

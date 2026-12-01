@@ -5,27 +5,34 @@
       <ion-back-button defaultHref="/home"></ion-back-button>
     </ion-buttons>
     <ion-buttons slot="end">
-      <ion-icon
-        (click)="deleteHandler()"
-        slot="icon-only"
-        name="trash-outline"
-      ></ion-icon>
+      <ion-button (click)="deleteHandler()">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content [fullscreen]="true">
   <div class="ion-margin">
     <strong>Details of this course : </strong>
-
-    <img [src]="selectedCourse.logo" />
-
-    <h4>{{ selectedCourse.title }} by {{ selectedCourse.author }}</h4>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="8" offset="2">
+          <img [src]="selectedCourse.logo" />
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="10" offset="1">
+          <h3>{{ selectedCourse.title }} by {{ selectedCourse.author }}</h3>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
     <strong>Content of this course : </strong>
     <ion-list>
       @for (keyword of selectedCourse.keywords; track $index) {
       <ion-item> {{ keyword }} </ion-item>
       }
     </ion-list>
+    <br />
   </div>
 </ion-content>

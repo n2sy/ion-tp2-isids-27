@@ -1,76 +1,113 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>add-course</ion-title>
+  <ion-toolbar color="tertiary">
+    <ion-title>Add Course</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <div class="ion-margin">
-      <form [formGroup]="addCourseForm" (ngSubmit)="submitHandler()">
-    <ion-card>
+    <form [formGroup]="addCourseForm" (ngSubmit)="submitHandler()">
+      <ion-card>
         <ion-card-header>
-            <ion-card-title>Informations sur le cours</ion-card-title>
+          <ion-card-title>Informations sur le cours</ion-card-title>
         </ion-card-header>
         <ion-card-content>
-              <ion-label>Titre du cours</ion-label>
-      <ion-input formControlName="title"></ion-input>
-      @if (addCourseForm.get('title').invalid &&
-      addCourseForm.get('title').dirty) {
-      <div class="alert alert-danger">
-        Le titre est obligatoire et de longueur minimale égale à 5
-      </div>
+          <ion-label>Titre du cours</ion-label>
+          <ion-input formControlName="title"></ion-input>
+          @if (addCourseForm.get('title').invalid &&
+          addCourseForm.get('title').dirty) {
+          <div class="alert alert-danger">
+            Le titre est obligatoire et de longueur minimale égale à 5
+          </div>
 
-      }
+          }
 
-      <ion-label>Auteur du cours</ion-label>
-      <ion-input formControlName="author"></ion-input>
+          <ion-label>Auteur du cours</ion-label>
+          <ion-input formControlName="author"></ion-input>
 
-      <ion-label>Logo du cours</ion-label>
-      <ion-input #inpLogo type="url" formControlName="logo"></ion-input>
+          <ion-label>Logo du cours</ion-label>
+          <ion-input #inpLogo type="url" formControlName="logo"></ion-input>
 
-      <div>
-        <img [src]="inpLogo.value" />
-      </div>
+          <div>
+            <img [src]="inpLogo.value" />
+          </div>
         </ion-card-content>
-    </ion-card>
-    <ion-card>
+      </ion-card>
+      <ion-card>
         <ion-card-header>
-            <ion-card-title>Mots-clés</ion-card-title>
+          <ion-card-title>Mots-clés</ion-card-title>
         </ion-card-header>
         <ion-card-content>
-      <ion-input
-        (keyup.space)="addKeyword()"
-        /* (keyup)="addKeyword($event)" */
-        [(ngModel)]="inputKeyword"
-        [ngModelOptions]="{standalone : true}"
-        type="text"
-      ></ion-input>
-      
-      @for (keyword of tabKeywords; track $index) {
-        <ion-chip (click)="deleteKeyword($index)" color="primary">{{ keyword }} </ion-chip>
-      }
-      
+          <ion-input
+            (keyup.space)="addKeyword()"
+            [(ngModel)]="inputKeyword"
+            [ngModelOptions]="{standalone : true}"
+            type="text"
+          ></ion-input>
+
+          @for (keyword of tabKeywords; track $index) {
+          <ion-chip (click)="deleteKeyword($index)" color="primary"
+            >{{ keyword }}
+          </ion-chip>
+          }
         </ion-card-content>
-    </ion-card>
-    <ion-card>
+      </ion-card>
+      <ion-card>
         <ion-card-header>
-            <ion-card-title>Mots-clés</ion-card-title>
+          <ion-card-title>Photos additionnelles</ion-card-title>
         </ion-card-header>
         <ion-card-content>
-      <p>Aucune photo ajoutée</p>
-      
-      <ion-button (click)="presentActionSheet()" expand="block" color="primary" fill="outline">Ajouter une photo</ion-button>
-      
-        </ion-card-content>
-    </ion-card>
-    
+          @if (!tabPhotos().length) {
+          <div class="no-photos">
+            <ion-label>Aucune photo ajoutée</ion-label>
+            <ion-button
+              (click)="presentActionSheet()"
+              color="primary"
+              fill="outline"
+              expand="block"
+              >Ajouter une photo</ion-button
+            >
+          </div>
 
-     
-      <br>
+          } @else {
+          <div class="photo-container">
+            <ion-grid>
+              <ion-row>
+                @for (photo of tabPhotos(); track $index) {
+                <ion-col size="6">
+                  <ion-item>
+                    <img
+                      style="width: 100%; height: 120px; border-radius: 8px"
+                      [src]="photo"
+                    />
+                    <ion-button class="delete-button" size="small" fill="clear">
+                      <ion-icon
+                        slot="icon-only"
+                        color="danger"
+                        name="trash-outline"
+                      ></ion-icon>
+                    </ion-button>
+                  </ion-item>
+                </ion-col>
+
+                }
+              </ion-row>
+            </ion-grid>
+            <ion-button
+              (click)="presentActionSheet()"
+              color="primary"
+              fill="outline"
+              expand="block"
+              >Ajouter une autre photo</ion-button
+            >
+          </div>
+          }
+        </ion-card-content>
+      </ion-card>
+
+      <br />
 
       <ion-button type="submit">Ajouter cours</ion-button>
-
-      <!-- 405 -->
 
       <pre>
 {{addCourseForm.value | json }}

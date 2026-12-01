@@ -11,6 +11,10 @@ import {
   IonIcon,
   IonList,
   IonItem,
+  IonButton,
+  IonGrid,
+  IonCol,
+  IonRow,
 } from '@ionic/angular';
 import { trashOutline } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
@@ -34,6 +38,10 @@ import { AlertController } from '@ionic/angular/lazy';
     IonIcon,
     IonList,
     IonItem,
+    IonButton,
+    IonGrid,
+    IonCol,
+    IonRow,
   ],
 })
 export class DetailsCoursePage implements OnInit {
